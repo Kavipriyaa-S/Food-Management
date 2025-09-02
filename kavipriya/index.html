@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Management System — Dark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- NAV -->
+  <div class="container">
+    <div class="nav glass">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <div class="title" style="font-size:18px">TasteTrack <span class="badge">Dark</span></div>
+          <div class="pill">Web-based Food Management</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <span class="pill" id="userTag">Guest</span>
+        <a href="#cart" class="btn">🛒 Cart <span id="cartCount" style="margin-left:6px;background:#111827;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.08)">0</span></a>
+      </div>
+    </div>
+  </div>
+  <!-- LOGIN PAGE -->
+  <div class="container page active" id="page-login">
+    <div class="glass" style="display:grid;grid-template-columns: 1.1fr .9fr;gap:18px;padding:20px">
+      <div>
+        <div class="title">Welcome back 👋</div>
+        <div class="kicker">Secure Login</div>
+        <form class="form" id="loginForm">
+          <div class="field">
+            <label>Email ID or Username</label>
+            <input class="input" id="loginUser" placeholder="kavi@example.com or kavi_s"/>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input class="input" id="loginPass" type="password" placeholder="••••••••"/>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button type="submit" class="btn">Login</button>
+            <button type="button" class="btn btn-ghost" id="loginDemo">Use Demo</button>
+          </div>
+        </form>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted)">Tip: Demo auto-fills credentials.</div>
+      </div>
+      <div class="glass" style="padding:12px;display:grid;place-items:center;position:relative;overflow:hidden">
+        <img alt="Food collage" src="images/login image.jpg" style="width:100%;height:320px;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.08)"/>
+        <div style="position:absolute;inset:auto 16px 16px 16px;background:linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.55));padding:16px;border-radius:16px;color:#fff">
+          <div style="font-weight:800">Delicious starts here</div>
+          <div style="color:#cbd5e1;font-size:13px">Dark-mode, two-column menu, quick order with quantity.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- MENU PAGE -->
+  <div class="container page" id="page-menu">
+    <div class="backbar">
+      <a class="back" href="#login">← Logout</a>
+      <a class="back" href="#cart">🛒 View Cart</a>
+      <span class="pill">Choose & Order</span>
+    </div>
+    <!-- Morning -->
+    <div class="section-header">
+      <div class="section-title"><span class="vibe v-morning"></span> 🌅 Morning (Breakfast)</div>
+      <span class="pill">Veg & Non-Veg</span>
+    </div>
+    <div class="grid" id="grid-morning"></div>
+    <!-- Afternoon -->
+    <div class="section-header">
+      <div class="section-title"><span class="vibe v-afternoon"></span> ☀ Afternoon (Lunch)</div>
+      <span class="pill">Veg & Non-Veg</span>
+    </div>
+    <div class="grid" id="grid-afternoon"></div>
+    <!-- Evening -->
+    <div class="section-header">
+      <div class="section-title"><span class="vibe v-evening"></span> 🌆 Evening (Snacks / Tiffin)</div>
+      <span class="pill">Veg & Non-Veg</span>
+    </div>
+    <div class="grid" id="grid-evening"></div>
+    <!-- Night -->
+    <div class="section-header">
+      <div class="section-title"><span class="vibe v-night"></span> 🌙 Night (Dinner)</div>
+      <span class="pill">Veg & Non-Veg</span>
+    </div>
+    <div class="grid" id="grid-night"></div>
+  </div>
+  <!-- CART / ORDER PAGE -->
+  <div class="container page" id="page-cart">
+    <div class="backbar">
+      <a class="back" href="#menu">← Back to Order List</a>
+      <span class="pill">Your Selections</span>
+    </div>
+    <div class="cart-panel">
+      <div id="cartRows"></div>
+      <div class="total">
+        <span>Total:</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn btn-danger" id="clearCart">Clear</button>
+        <button class="btn btn-ok" id="placeOrder">Place Order</button>
+      </div>
+    </div>
+  </div>
+  <!-- CONFIRMATION PAGE -->
+  <div class="container page" id="page-confirm">
+    <div class="glass" style="padding:18px">
+      <div class="title">✅ Your order is confirmed!</div>
+      <div class="kicker">Order Summary</div>
+      <div id="confirmList" class="cart-panel" style="margin-top:12px"></div>
+      <div class="total">
+        <span>Grand Total:</span>
+        <span id="confirmTotal">₹0</span>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <a href="#cart" class="btn">← Back to the Order List</a>
+        <a href="#menu" class="btn btn-ok">Continue Ordering</a>
+      </div>
+    </div>
+  </div>
+  <!-- ORDERS HISTORY PAGE -->
+  <div class="container page" id="page-orders">
+    <div class="backbar">
+      <a class="back" href="#menu">← Back to Menu</a>
+      <span class="pill">Previous Orders</span>
+    </div>
+    <div id="ordersList" class="cart-panel"></div>
+  </div>
+  <div class="toast" id="toast">Added to cart</div>
+  <script src="script.js"></script>
+</body>
+</html>
+
